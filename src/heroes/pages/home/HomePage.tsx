@@ -6,6 +6,7 @@ import { HeroStats } from "@/heroes/components/HeroStats";
 import { HeroGrid } from "@/heroes/components/HeroGrid";
 import { SearchControls } from "../search/ui/SearchControls";
 import { CustomPagination } from "@/components/custom/CustomPagination";
+import { CustomBreadcrumbs } from "@/components/custom/CustomBreadcrumbs";
 
 export const HomePage = () => {
   const [activeTab, setActiveTab] = useState<
@@ -19,6 +20,14 @@ export const HomePage = () => {
         <CustomJumbotron
           title="Universo de SuperHéroes"
           description="Descubre, explora y administra super héroes y villanos"
+        />
+
+        <CustomBreadcrumbs
+          currentPage="Inicio"
+          breadcrumbs={[
+            { label: "Inicio", to: "/" },
+            { label: "Busqueda", to: "/search" },
+          ]}
         />
 
         {/* Stats Dashboard */}

@@ -11,13 +11,7 @@ export const SearchPage = () => {
         description="Descubre, explora y administra super héroes y villanos"
       />
 
-      <CustomBreadcrumbs
-        currentPage="Busqueda"
-        breadcrumbs={[
-          { label: "Inicio", to: "/" },
-          { label: "Busqueda", to: "/search" },
-        ]}
-      />
+      <CustomBreadcrumbs currentPage="Búsqueda" breadcrumbs={[]} />
 
       {/* Stats Dashboard */}
       <HeroStats />

@@ -1,9 +1,11 @@
+import { Fragment } from "react";
 import { Link } from "react-router";
 import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
+  BreadcrumbPage,
   BreadcrumbSeparator,
 } from "../ui/breadcrumb";
 
@@ -29,20 +31,19 @@ export const CustomBreadcrumbs = ({ currentPage, breadcrumbs }: Props) => {
           </BreadcrumbItem>
 
           {breadcrumbs.map((crumb) => (
-            <div className="flex items-center">
+            <Fragment key={crumb.to}>
+              <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbSeparator />
                 <BreadcrumbLink asChild>
                   <Link to={crumb.to}>{crumb.label}</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
-            </div>
+            </Fragment>
           ))}
 
+          <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink className="text-black">
-              {currentPage}
-            </BreadcrumbLink>
+            <BreadcrumbPage>{currentPage}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

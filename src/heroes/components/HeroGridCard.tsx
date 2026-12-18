@@ -1,8 +1,10 @@
+import { Heart, Eye, Zap, Brain, Gauge, Shield } from "lucide-react";
+import { useNavigate } from "react-router";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Heart, Eye, Zap, Brain, Gauge, Shield } from "lucide-react";
 import type { Hero } from "../types/hero.interface";
 
 interface Props {
@@ -10,6 +12,12 @@ interface Props {
 }
 
 export const HeroGridCard = ({ hero }: Props) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate(`/heroes/${hero.slug}`);
+  };
+
   return (
     <Card className="group gap-0 overflow-hidden pt-0 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-linear-to-br from-white to-gray-50">
       <div className="relative aspect-square overflow-hidden">
@@ -19,6 +27,7 @@ export const HeroGridCard = ({ hero }: Props) => {
           }
           alt={hero.name}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          onClick={handleClick}
         />
 
         {/* Status indicator */}

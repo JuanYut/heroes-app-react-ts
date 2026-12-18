@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
 
 import { Heart } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,9 +12,13 @@ import { CustomPagination } from "@/components/custom/CustomPagination";
 import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.action";
 
 export const HomePage = () => {
-  const [activeTab, setActiveTab] = useState<
-    "all" | "favorites" | "heroes" | "villains"
-  >("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get("tab") ?? "all";
+  const selectedTab = useMemo(() => {
+    const validTabs = ["all", "favorites", "heroes", "villains"];
+
+    return validTabs.includes(activeTab) ? activeTab : "all";
+  }, [activeTab]);
 
   const { data: heroesResponse } = useQuery({
     queryKey: ["heroes"],
@@ -39,26 +44,24 @@ export const HomePage = () => {
         <SearchControls />
 
         {/* Tabs */}
-        <Tabs value={activeTab} className="mb-8">
+        <Tabs
+          value={selectedTab}
+          onValueChange={(value) =>
+            setSearchParams((prev) => {
+              prev.set("tab", value);
+              return prev;
+            })
+          }
+          className="mb-8"
+        >
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="all" onClick={() => setActiveTab("all")}>
-              All Characters (16)
-            </TabsTrigger>
-            <TabsTrigger
-              value="favorites"
-              className="flex items-center gap-2"
-              onClick={() => setActiveTab("favorites")}
-            >
+            <TabsTrigger value="all">All Characters (16)</TabsTrigger>
+            <TabsTrigger value="favorites" className="flex items-center gap-2">
               <Heart className="h-4 w-4" />
               Favorites (3)
             </TabsTrigger>
-            <TabsTrigger value="heroes" onClick={() => setActiveTab("heroes")}>
-              Heroes (12)
-            </TabsTrigger>
-            <TabsTrigger
-              value="villains"
-              onClick={() => setActiveTab("villains")}
-            >
+            <TabsTrigger value="heroes">Heroes (12)</TabsTrigger>
+            <TabsTrigger value="villains">
               Villains (2)
             </TabsTrigger>
           </TabsList>

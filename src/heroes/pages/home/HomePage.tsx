@@ -13,16 +13,19 @@ import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.actio
 
 export const HomePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+
   const activeTab = searchParams.get("tab") ?? "all";
+  const page = searchParams.get("page") ?? "1";
+  const limit = searchParams.get("limit") ?? "6";
+
   const selectedTab = useMemo(() => {
     const validTabs = ["all", "favorites", "heroes", "villains"];
-
     return validTabs.includes(activeTab) ? activeTab : "all";
   }, [activeTab]);
 
   const { data: heroesResponse } = useQuery({
-    queryKey: ["heroes"],
-    queryFn: () => getHeroesByPageAction(),
+    queryKey: ["heroes", { page, limit }],
+    queryFn: () => getHeroesByPageAction(+page, +limit),
     staleTime: 1000 * 60 * 5, // 5 minutos
   });
 
@@ -61,9 +64,7 @@ export const HomePage = () => {
               Favorites (3)
             </TabsTrigger>
             <TabsTrigger value="heroes">Heroes (12)</TabsTrigger>
-            <TabsTrigger value="villains">
-              Villains (2)
-            </TabsTrigger>
+            <TabsTrigger value="villains">Villains (2)</TabsTrigger>
           </TabsList>
 
           <TabsContent value="all">
@@ -85,7 +86,7 @@ export const HomePage = () => {
         </Tabs>
 
         {/* Pagination */}
-        <CustomPagination totalPages={8} />
+        <CustomPagination totalPages={heroesResponse?.pages ?? 0} />
       </>
     </>
   );

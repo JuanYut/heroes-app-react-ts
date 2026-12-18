@@ -17,14 +17,15 @@ export const HomePage = () => {
   const activeTab = searchParams.get("tab") ?? "all";
   const page = searchParams.get("page") ?? "1";
   const limit = searchParams.get("limit") ?? "6";
+  const category = searchParams.get("category") ?? "all";
 
   const selectedTab = useMemo(() => {
-    const validTabs = ["all", "favorites", "heroes", "villains"];
+    const validTabs = ["all", "favorites", "hero", "villain"];
     return validTabs.includes(activeTab) ? activeTab : "all";
   }, [activeTab]);
 
   // Custom Hooks
-  const { data: heroesResponse } = usePaginateHero(+page, +limit);
+  const { data: heroesResponse } = usePaginateHero(+page, +limit, category);
   const { data: summary } = useHeroSummary();
 
   console.log({ heroesResponse });
@@ -50,6 +51,8 @@ export const HomePage = () => {
           onValueChange={(value) =>
             setSearchParams((prev) => {
               prev.set("tab", value);
+              prev.set("category", value);
+              prev.set("page", "1");
               return prev;
             })
           }
@@ -63,10 +66,10 @@ export const HomePage = () => {
               <Heart className="h-4 w-4" />
               Favorites (3)
             </TabsTrigger>
-            <TabsTrigger value="heroes">
+            <TabsTrigger value="hero">
               Heroes ({summary?.heroCount})
             </TabsTrigger>
-            <TabsTrigger value="villains">
+            <TabsTrigger value="villain">
               Villains ({summary?.villainCount})
             </TabsTrigger>
           </TabsList>
@@ -79,11 +82,11 @@ export const HomePage = () => {
             {/* Mostrar todos los favoritos */}
             <HeroGrid heroes={heroesResponse?.heroes ?? []} />
           </TabsContent>
-          <TabsContent value="heroes">
+          <TabsContent value="hero">
             {/* Mostrar todos los héroes */}
             <HeroGrid heroes={heroesResponse?.heroes ?? []} />
           </TabsContent>
-          <TabsContent value="villains">
+          <TabsContent value="villain">
             {/* Mostrar todos los villanos */}
             <HeroGrid heroes={heroesResponse?.heroes ?? []} />
           </TabsContent>

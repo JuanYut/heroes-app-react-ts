@@ -12,7 +12,7 @@ export const getHeroesByPageAction = async (
   }
 
   if (isNaN(limit)) {
-    page = 6;
+    limit = 6;
   }
 
   const { data } = await heroApi.get<HeroesResponse>(`/`, {

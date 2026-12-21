@@ -1,8 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Filter, Grid, Plus, Search, SortAsc } from "lucide-react";
+import { useRef } from "react";
+import { useSearchParams } from "react-router";
 
 export const SearchControls = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const name = searchParams.get("name") ?? "";
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      const value = inputRef.current?.value.trim() ?? "";
+      setSearchParams((prev) => {
+        if (value) prev.set("name", value);
+        else prev.delete("name");
+        return prev;
+      });
+    }
+  };
+
   return (
     <>
       <div className="flex flex-col lg:flex-row gap-4 mb-8">
@@ -12,6 +30,10 @@ export const SearchControls = () => {
           <Input
             placeholder="Search heroes, villains, powers, teams..."
             className="pl-12 h-12 text-lg bg-white"
+            ref={inputRef}
+            onKeyDown={handleKeyDown}
+            key={name}
+            defaultValue={name}
           />
         </div>
 

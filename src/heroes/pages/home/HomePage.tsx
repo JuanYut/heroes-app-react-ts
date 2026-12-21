@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { use, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import useHeroSummary from "@/heroes/hooks/useHeroSummary";
 
@@ -10,6 +10,7 @@ import { HeroGrid } from "@/heroes/components/HeroGrid";
 import { SearchControls } from "../search/ui/SearchControls";
 import { CustomPagination } from "@/components/custom/CustomPagination";
 import usePaginateHero from "@/heroes/hooks/usePaginateHero";
+import { FavoriteHeroContext } from "@/heroes/context/FavoriteHeroContext";
 
 export const HomePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -27,6 +28,8 @@ export const HomePage = () => {
   // Custom Hooks
   const { data: heroesResponse } = usePaginateHero(+page, +limit, category);
   const { data: summary } = useHeroSummary();
+  // Hooks
+  const { favoriteCount, favorites } = use(FavoriteHeroContext);
 
   console.log({ heroesResponse });
 
@@ -64,7 +67,7 @@ export const HomePage = () => {
             </TabsTrigger>
             <TabsTrigger value="favorites" className="flex items-center gap-2">
               <Heart className="h-4 w-4" />
-              Favorites (3)
+              {`Favorites (${favoriteCount})`}
             </TabsTrigger>
             <TabsTrigger value="hero">
               Heroes ({summary?.heroCount})
@@ -80,7 +83,7 @@ export const HomePage = () => {
           </TabsContent>
           <TabsContent value="favorites">
             {/* Mostrar todos los favoritos */}
-            <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+            <HeroGrid heroes={favorites} />
           </TabsContent>
           <TabsContent value="hero">
             {/* Mostrar todos los héroes */}
@@ -93,7 +96,9 @@ export const HomePage = () => {
         </Tabs>
 
         {/* Pagination */}
-        <CustomPagination totalPages={heroesResponse?.pages ?? 0} />
+        {selectedTab !== "favorites" && (
+          <CustomPagination totalPages={heroesResponse?.pages ?? 0} />
+        )}
       </>
     </>
   );

@@ -11,7 +11,7 @@ interface FavoriteHeroContext {
   favorites: Hero[];
   favoriteCount: number;
   // Methods
-  isFavorite: (hero: Hero) => void;
+  isFavorite: (hero: Hero) => boolean;
   toggleFavorite: (hero: Hero) => void;
 }
 
@@ -19,8 +19,8 @@ export const FavoriteHeroContext = createContext({} as FavoriteHeroContext);
 
 // * Regresa los favoritos del localStorage
 const getFavoritesFromLocalStorage = (): Hero[] => {
-  const favorites = localStorage.getItem("favorite");
-  return favorites ? JSON.parse("favorites") : [];
+  const favorites = localStorage.getItem("favorites");
+  return favorites ? JSON.parse(favorites) : [];
 };
 
 // * Provider Component

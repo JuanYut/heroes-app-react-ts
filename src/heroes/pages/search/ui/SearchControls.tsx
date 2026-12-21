@@ -6,9 +6,9 @@ import { useSearchParams } from "react-router";
 
 export const SearchControls = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const inputRef = useRef<HTMLInputElement>(null);
-
   const name = searchParams.get("name") ?? "";
+
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {

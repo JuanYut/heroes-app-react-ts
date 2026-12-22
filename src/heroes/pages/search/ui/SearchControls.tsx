@@ -18,14 +18,21 @@ export const SearchControls = () => {
 
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const activeAccordion = searchParams.get("active-accordion") ?? "";
+  const selectedStrength = Number(searchParams.get("strength") ?? "");
+
+  const setQueryParams = (name: string, value: string) => {
+    setSearchParams((prev) => {
+      if (value) prev.set(name, value);
+      else prev.delete(name);
+      return prev;
+    });
+  };
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
       const value = inputRef.current?.value.trim() ?? "";
-      setSearchParams((prev) => {
-        if (value) prev.set("name", value);
-        else prev.delete("name");
-        return prev;
-      });
+      setQueryParams("name", value);
     }
   };
 
@@ -47,17 +54,28 @@ export const SearchControls = () => {
 
         {/* Action buttons */}
         <div className="flex gap-2">
-          <Button variant="outline" className="h-12 bg-transparent">
+          <Button
+            variant={
+              activeAccordion === "advance-filters" ? "default" : "outline"
+            }
+            className="h-12"
+            onClick={() =>
+              setQueryParams(
+                "active-accordion",
+                activeAccordion ? "" : "advance-filters",
+              )
+            }
+          >
             <Filter className="h-4 w-4 mr-2" />
             Filters
           </Button>
 
-          <Button variant="outline" className="h-12 bg-transparent">
+          <Button variant="outline" className="h-12">
             <SortAsc className="h-4 w-4 mr-2" />
             Sort by Name
           </Button>
 
-          <Button variant="outline" className="h-12 bg-transparent">
+          <Button variant="outline" className="h-12">
             <Grid className="h-4 w-4" />
           </Button>
 
@@ -69,9 +87,14 @@ export const SearchControls = () => {
       </div>
 
       {/* Advanced Filters */}
-      <Accordion type="single" collapsible>
-        <AccordionItem value="item-1">
-          <AccordionTrigger>Is it accessible?</AccordionTrigger>
+      <Accordion
+        type="single"
+        collapsible
+        value={activeAccordion}
+        onValueChange={(value) => setQueryParams("active-accordion", value)}
+      >
+        <AccordionItem value="advance-filters">
+          <AccordionTrigger>Advanced Filters</AccordionTrigger>
           <AccordionContent>
             <div className="bg-white rounded-lg p-6 mb-8 shadow-sm border">
               <div className="flex justify-between items-center mb-4">
@@ -106,9 +129,16 @@ export const SearchControls = () => {
               </div>
               <div className="mt-4">
                 <label className="text-sm font-medium">
-                  Minimum Strength: 0/10
+                  Minimum Strength: {selectedStrength}/10
                 </label>
-                <Slider defaultValue={[5]} max={10} step={1} />
+                <Slider
+                  defaultValue={[selectedStrength]}
+                  onValueChange={([value]) =>
+                    setQueryParams("strength", value ? String(value) : "")
+                  }
+                  max={10}
+                  step={1}
+                />
               </div>
             </div>
           </AccordionContent>
